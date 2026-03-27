@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chanell Johnson - Digital Media Portfolio</title>
+    <style>
+        :root {
+            --color-primary: #8B5CF6;
+            --color-secondary: #EC4899;
+            --color-accent: #06B6D4;
+            --color-dark: #1F2937;
+            --color-light: #F9FAFB;
+            --color-teal: #14B8A6;
+            --color-orange: #F97316;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--color-dark);
+            background: var(--color-light);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+
+        .hero .contact {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section {
+            margin: 60px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--color-dark);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+            border-radius: 2px;
+        }
+
+        .intro-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin: 30px 0;
+        }
+
+        .intro-card h3 {
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .intro-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #4B5563;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-top: 4px solid;
+        }
+
+        .stat-card:nth-child(1) { border-top-color: var(--color-primary); }
+        .stat-card:nth-child(2) { border-top-color: var(--color-secondary); }
+        .stat-card:nth-child(3) { border-top-color: var(--color-accent); }
+        .stat-card:nth-child(4) { border-top-color: var(--color-teal); }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin: 30px 0;
+        }
+
+        .chart-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--color-dark);
+            font-weight: 600;
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .bar-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .bar-label {
+            min-width: 120px;
+            font-weight: 500;
+            color: var(--color-dark);
+        }
+
+        .bar-container {
+            flex: 1;
+            height: 40px;
+            background: #F3F4F6;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            color: white;
+            font-weight: 600;
+            transition: width 1s ease;
+        }
+
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .platform-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .platform-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .platform-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .platform-name {
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .tool-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .portfolio-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .category-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border-left: 6px solid;
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:nth-child(1) { border-left-color: #EC4899; }
+        .category-card:nth-child(2) { border-left-color: #8B5CF6; }
+        .category-card:nth-child(3) { border-left-color: #06B6D4; }
+        .category-card:nth-child(4) { border-left-color: #F59E0B; }
+        .category-card:nth-child(5) { border-left-color: #EF4444; }
+
+        .category-card:hover {
+            transform: translateX(5px);
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--color-dark);
+        }
+
+        .category-description {
+            color: #6B7280;
+            line-height: 1.6;
+        }
+
+        .press-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .press-item {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            font-weight: 600;
+            color: var(--color-dark);
+            border-bottom: 3px solid var(--color-teal);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-contact {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            font-size: 1.1rem;
+        }
+
+        .radial-progress {
+            margin: 40px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .progress-item {
+            text-align: center;
+        }
+
+        .progress-ring {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 15px;
+            position: relative;
+        }
+
+        .progress-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(var(--color-primary) calc(var(--progress) * 1%), #F3F4F6 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .progress-circle::before {
+            content: '';
+            width: 80%;
+            height: 80%;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .progress-text {
+            position: relative;
+            z-index: 1;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+
+        .progress-label {
+            font-weight: 600;
+            color: #6B7280;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .stats-grid,
+            .platforms-grid,
+            .tools-grid,
+            .portfolio-categories {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Chanell Johnson</h1>
+        <p>Digital Media &amp; Communications Professional</p>
+        <div class="contact">
+            <div>cjohnsonm22@gmail.com</div>
+            <div>(267) 944-1777</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <section class="section">
+            <div class="intro-card">
+                <h3>About Me</h3>
+                <p>I help small, medium, and larger-sized businesses create and scale their marketing and social media campaigns by increasing brand awareness and followers through earned media and paid advertising on Facebook, Instagram, YouTube, TikTok, and other prominent social media channels.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Social Media Results</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">35K+</div>
+                    <div class="stat-label">Organic TikTok Followers in Under 60 Days</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Advertising Campaigns</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1M+</div>
+                    <div class="stat-label">Views on Viral TikTok Video</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Actions</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Campaign Performance</h2>
+            <div class="chart-container">
+                <div class="chart-title">Growth Metrics Breakdown</div>
+                <div class="bar-chart">
+                    <div class="bar-item">
+                        <div class="bar-label">TikTok Growth</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 95%;">95%</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">Video Virality</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 100%;">100%</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">Campaign Success</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 88%;">88%</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">Engagement Rate</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 92%;">92%</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">Paid Advertising</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 85%;">85%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Platform Expertise</div>
+                <div class="radial-progress">
+                    <div class="progress-item">
+                        <div class="progress-ring">
+                            <div class="progress-circle" style="--progress: 98">
+                                <div class="progress-text">98%</div>
+                            </div>
+                        </div>
+                        <div class="progress-label">TikTok Mastery</div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-ring">
+                            <div class="progress-circle" style="--progress: 95">
+                                <div class="progress-text">95%</div>
+                            </div>
+                        </div>
+                        <div class="progress-label">Instagram/Facebook</div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-ring">
+                            <div class="progress-circle" style="--progress: 90">
+                                <div class="progress-text">90%</div>
+                            </div>
+                        </div>
+                        <div class="progress-label">YouTube</div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-ring">
+                            <div class="progress-circle" style="--progress: 88">
+                                <div class="progress-text">88%</div>
+                            </div>
+                        </div>
+                        <div class="progress-label">LinkedIn</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Digital Media Platforms</h2>
+            <div class="platforms-grid">
+                <div class="platform-card">
+                    <div class="platform-icon">📘</div>
+                    <div class="platform-name">Facebook</div>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">📸</div>
+                    <div class="platform-name">Instagram</div>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">🎵</div>
+                    <div class="platform-name">TikTok</div>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">▶️</div>
+                    <div class="platform-name">YouTube</div>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">💼</div>
+                    <div class="platform-name">LinkedIn</div>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">✖️</div>
+                    <div class="platform-name">X (Twitter)</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Digital Marketing Tools</h2>
+            <div class="tools-grid">
+                <div class="tool-card">Asana</div>
+                <div class="tool-card">HubSpot</div>
+                <div class="tool-card">Meltwater</div>
+                <div class="tool-card">Canva</div>
+                <div class="tool-card">Hootsuite</div>
+                <div class="tool-card">Meta Business Suite</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Portfolio Categories</h2>
+            <div class="portfolio-categories">
+                <div class="category-card">
+                    <div class="category-title">📝 Content</div>
+                    <div class="category-description">Website &amp; Written Pieces - Showcasing my impactful website copy, articles, and long-form written content.</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-title">📰 Press</div>
+                    <div class="category-description">Press Releases &amp; Media Advisories - Demonstrating strategic media outreach through crafted press releases and advisories.</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-title">🎨 Graphics</div>
+                    <div class="category-description">Social Media Graphics - Highlighting engaging visual content designed for diverse digital platforms.</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-title">🛠️ Toolkits</div>
+                    <div class="category-description">Digital Toolkits - Presenting comprehensive, ready-to-use digital resource packages for various initiatives.</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-title">📊 Presentations</div>
+                    <div class="category-description">Decks - Featuring dynamic visual narratives developed to inform, persuade, and inspire audiences.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Analytics &amp; Reporting</h2>
+            <div class="chart-container">
+                <div class="chart-title">Platform Analytics Proficiency</div>
+                <div class="bar-chart">
+                    <div class="bar-item">
+                        <div class="bar-label">Meta Analytics</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 95%;">Advanced</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">TikTok Analytics</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 98%;">Expert</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">YouTube Analytics</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 90%;">Advanced</div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">Twitter Analytics</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 85%;">Proficient</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Featured Writing Samples</h2>
+            <div class="portfolio-categories">
+                <div class="category-card">
+                    <div class="category-title">📝 Howard Students Trade Beaches for Breakthroughs</div>
+                    <div class="category-description">Howard University's Alternative Spring Break dedication to community service at Crisis Assistance Ministry, featuring 150,000+ hours of impactful service.</div>
+                    <a href="https://crisisassistance.org/blog/" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 15px; color: #8B5CF6; font-weight: 600; text-decoration: none;">Read Article →</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-title">📝 The Cycle of Poverty and Mental Illness</div>
+                    <div class="category-description">Exploring the complex relationship between poverty and mental health, examining whether mental illness creates poverty or poverty perpetuates mental illness.</div>
+                    <a href="https://crisisassistance.org/blog/" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 15px; color: #8B5CF6; font-weight: 600; text-decoration: none;">Read Article →</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-title">📝 18,198 Homes Stabilized</div>
+                    <div class="category-description">Celebrating Crisis Assistance Ministry's impact since 1975, serving as a one-stop shop for housing stability and community support.</div>
+                    <a href="https://crisisassistance.org/blog/" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 15px; color: #8B5CF6; font-weight: 600; text-decoration: none;">Read Article →</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-title">📝 Housing Instability Deepens in Mecklenburg County</div>
+                    <div class="category-description">Analysis of the 2024 State of Housing Instability report, revealing alarming trends in cost burden, evictions, and homelessness in Mecklenburg County.</div>
+                    <a href="https://crisisassistance.org/blog/" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 15px; color: #8B5CF6; font-weight: 600; text-decoration: none;">Read Article →</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-title">📝 Celebrating Women's History Month</div>
+                    <div class="category-description">Advancing economic justice through the lens of Women's History Month, celebrating resilience and the ongoing fight for equality.</div>
+                    <a href="https://crisisassistance.org/blog/" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 15px; color: #8B5CF6; font-weight: 600; text-decoration: none;">Read Article →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Press Materials &amp; Campaigns</h2>
+            <div class="portfolio-categories">
+                <div class="category-card">
+                    <div class="category-title">📄 Press Releases &amp; Media Advisories</div>
+                    <div class="category-description">Strategic media outreach materials including press releases, media advisories, and event coverage documents.</div>
+                    <a href="https://drive.google.com/drive/u/1/folders/1mkRRoQiRlTiGio_sx84sOlHX3kLMn714" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 15px; color: #EC4899; font-weight: 600; text-decoration: none;">View Press Materials →</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-title">🎨 Social Media Graphics &amp; Campaigns</div>
+                    <div class="category-description">Engaging visual content designed for diverse digital platforms, including Instagram carousels, TikTok thumbnails, and branded graphics.</div>
+                    <a href="https://drive.google.com/drive/u/1/folders/1mkRRoQiRlTiGio_sx84sOlHX3kLMn714" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 15px; color: #EC4899; font-weight: 600; text-decoration: none;">View Graphics Portfolio →</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-title">🛠️ Digital Toolkits &amp; Resources</div>
+                    <div class="category-description">Comprehensive, ready-to-use digital resource packages for campaigns, events, and strategic initiatives.</div>
+                    <a href="https://drive.google.com/drive/u/1/folders/1mkRRoQiRlTiGio_sx84sOlHX3kLMn714" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 15px; color: #EC4899; font-weight: 600; text-decoration: none;">View Toolkits →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Social Media Highlights</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="platform-icon" style="font-size: 3rem; margin-bottom: 10px;">🎵</div>
+                    <div class="stat-label" style="font-weight: 600; margin-bottom: 10px;">TikTok Viral Videos</div>
+                    <div class="category-description" style="font-size: 0.9rem; margin-bottom: 15px;">1M+ views on viral content</div>
+                    <a href="#" style="color: #8B5CF6; font-weight: 600; text-decoration: none;">View TikTok →</a>
+                </div>
+                <div class="stat-card">
+                    <div class="platform-icon" style="font-size: 3rem; margin-bottom: 10px;">📸</div>
+                    <div class="stat-label" style="font-weight: 600; margin-bottom: 10px;">Instagram Carousels</div>
+                    <div class="category-description" style="font-size: 0.9rem; margin-bottom: 15px;">Engaging visual storytelling</div>
+                    <a href="#" style="color: #EC4899; font-weight: 600; text-decoration: none;">View Instagram →</a>
+                </div>
+                <div class="stat-card">
+                    <div class="platform-icon" style="font-size: 3rem; margin-bottom: 10px;">▶️</div>
+                    <div class="stat-label" style="font-weight: 600; margin-bottom: 10px;">YouTube Content</div>
+                    <div class="category-description" style="font-size: 0.9rem; margin-bottom: 15px;">Video marketing campaigns</div>
+                    <a href="#" style="color: #06B6D4; font-weight: 600; text-decoration: none;">View YouTube →</a>
+                </div>
+                <div class="stat-card">
+                    <div class="platform-icon" style="font-size: 3rem; margin-bottom: 10px;">📊</div>
+                    <div class="stat-label" style="font-weight: 600; margin-bottom: 10px;">Campaign Analytics</div>
+                    <div class="category-description" style="font-size: 0.9rem; margin-bottom: 15px;">Performance reports &amp; insights</div>
+                    <a href="https://drive.google.com/drive/u/1/folders/1mkRRoQiRlTiGio_sx84sOlHX3kLMn714" target="_blank" rel="noopener noreferrer" style="color: #14B8A6; font-weight: 600; text-decoration: none;">View Reports →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Media Coverage &amp; Press</h2>
+            <div class="press-grid">
+                <div class="press-item">Yahoo News</div>
+                <div class="press-item">WOSC-TV</div>
+                <div class="press-item">WFAE 90.7</div>
+                <div class="press-item">WCNC-TV</div>
+                <div class="press-item">The Charlotte Observer</div>
+            </div>
+        </section>
+    </div>
+
+    <div class="cta-section">
+        <h2>Let&rsquo;s Work Together</h2>
+        <p>Ready to elevate your digital marketing and social media presence?</p>
+        <div class="cta-contact">
+            <div>📧 <a href="mailto:cjohnsonm22@gmail.com" style="color: white; text-decoration: none;">cjohnsonm22@gmail.com</a></div>
+            <div>📱 <a href="tel:+12679441777" style="color: white; text-decoration: none;">(267) 944-1777</a></div>
+            <div>💼 <a href="https://www.linkedin.com/in/chanell-johnson" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: none;">Connect on LinkedIn</a></div>
+        </div>
+    </div>
+</body>
+</html>
+
